@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="Edukira — Plateforme de gestion scolaire simple, accessible et adaptée aux réalités locales. Élèves, notes, présences, paiements Mobile Money."/>
+<title>Edukira — Gestão Escolar Inteligente para África</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="edukira.css"/>
+</head>
+<body>
+
+<!-- ═══ LANG TOGGLE ═══ -->
+<div class="lang-toggle">
+  <button class="lt active" onclick="setLang('fr',this)">FR</button>
+  <button class="lt" onclick="setLang('en',this)">EN</button>
+  <button class="lt" onclick="setLang('pt',this)">PT</button>
+</div>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">
+    <div class="nav-logo-icon">🎓</div>
+    <div class="nav-logo-name">Edukira<span class="nav-logo-dot">.</span></div>
+  </a>
+
+  <div class="nav-links">
+    <a href="#features" data-fr="Fonctionnalités" data-en="Features" data-pt="Funcionalidades">Funcionalidades</a>
+    <a href="#social-proof" data-fr="Témoignages" data-en="Testimonials" data-pt="Depoimentos">Depoimentos</a>
+    <a href="#pricing"  data-fr="Tarifs"          data-en="Pricing" data-pt="Preços">Preços</a>
+    <a href="#contact"  data-fr="Contact"         data-en="Contact" data-pt="Contato">Contato</a>
+  </div>
+
+  <div class="nav-right">
+   
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══ MOBILE MENU ═══ -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#features" data-fr="Fonctionnalités" data-en="Features" data-pt="Funcionalidades">Funcionalidades</a>
+  <a href="#social-proof" data-fr="Témoignages" data-en="Testimonials" data-pt="Depoimentos">Depoimentos</a>
+  <a href="#pricing"  data-fr="Tarifs"          data-en="Pricing" data-pt="Preços">Preços</a>
+  <a href="#contact"  data-fr="Contact"         data-en="Contact" data-pt="Contato">Contato</a>
+  <button class="mobile-cta" data-scroll="#demo"
+    data-fr="🚀 Demander une démo gratuite" data-en="🚀 Request a free demo" data-pt="🚀 Solicitar demonstração gratuita">
+    🚀 Solicitar demonstração gratuita
+  </button>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-blob"></div>
+
+  <div class="hero-content">
+    <h1 class="hero-title">
+      <span data-fr="La gestion scolaire" data-en="School management" data-pt="A gestão escolar">A gestão escolar</span><br/>
+      <em data-fr="réinventée." data-en="reinvented." data-pt="reinventada.">reinventada.</em>
+    </h1>
+    <p class="hero-sub"
+       data-fr="Edukira centralise élèves, notes, présences et paiements dans une plateforme simple, rapide et accessible — même avec une connexion limitée."
+       data-en="Edukira centralises students, grades, attendance and payments in one simple, fast and accessible platform — even with a limited connection."
+       data-pt="Edukira centraliza alunos, notas, presenças e pagamentos em uma plataforma simples, rápida e acessível — mesmo com conexão limitada.">
+      Edukira centraliza alunos, notas, presenças e pagamentos em uma plataforma simples, rápida e acessível — mesmo com conexão limitada.
+    </p>
+    <div class="hero-actions">
+      <a href="#demo" class="btn-primary"
+         data-fr="🚀 Essai gratuit 30 jours" data-en="🚀 Free 30-day trial" data-pt="🚀 Teste gratuito por 30 dias">
+        🚀 Teste gratuito por 30 dias
+      </a>
+      <a href="#features" class="btn-secondary"
+         data-fr="Voir les fonctionnalités →" data-en="See features →" data-pt="Ver funcionalidades →">
+        Ver funcionalidades →
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-val">10+</div>
+        <div class="hero-stat-lbl" data-fr="Pays couverts" data-en="Countries covered" data-pt="Países atendidos">Países atendidos</div>
+      </div>
+      <div>
+        <div class="hero-stat-val">3</div>
+        <div class="hero-stat-lbl" data-fr="Langues · FR · AR · EN" data-en="Languages · FR · AR · EN" data-pt="Idiomas · FR · AR · EN">Idiomas · FR · AR · EN</div>
+      </div>
+      <div>
+        <div class="hero-stat-val">Wave</div>
+        <div class="hero-stat-lbl" data-fr="Orange Money · MTN MoMo" data-en="Orange Money · MTN MoMo" data-pt="Orange Money · MTN MoMo">Orange Money · MTN MoMo</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mini Dashboard Preview -->
+  <div class="hero-visual">
+    <div class="mini-dash">
+      <div class="md-header">
+        <div class="md-icon">🎓</div>
+        <div>
+          <div class="md-title">Edukira</div>
+          <div class="md-sub" data-fr="Lycée Technique de Dakar" data-en="Dakar Technical High School" data-pt="Escola Técnica de Dakar">Escola Técnica de Dakar</div>
+        </div>
+      </div>
+      <div class="md-body">
+        <div class="md-stats">
+          <div class="md-stat" style="border-color:#1249A0;background:#F0F4FB;">
+            <div class="md-stat-lbl" data-fr="Élèves" data-en="Students" data-pt="Alunos">Alunos</div>
+            <div class="md-stat-val" style="color:#1249A0;">247</div>
+          </div>
+          <div class="md-stat" style="border-color:#059669;background:#F0FDF4;">
+            <div class="md-stat-lbl" data-fr="Revenus" data-en="Revenue" data-pt="Receita">Receita</div>
+            <div class="md-stat-val" style="color:#059669;">3,2M</div>
+          </div>
+          <div class="md-stat" style="border-color:#F59E0B;background:#FFFBEB;">
+            <div class="md-stat-lbl" data-fr="Moyenne" data-en="Average" data-pt="Média">Média</div>
+            <div class="md-stat-val" style="color:#F59E0B;">13,4</div>
+          </div>
+          <div class="md-stat" style="border-color:#DC2626;background:#FEF2F2;">
+            <div class="md-stat-lbl" data-fr="Impayés" data-en="Overdue" data-pt="Inadimplência">Inadimplência</div>
+            <div class="md-stat-val" style="color:#DC2626;">18</div>
+          </div>
+        </div>
+        <div class="md-table">
+          <div class="md-tr" style="background:#F0F4FB;">
+            <strong style="font-size:8px;color:#888;flex:1;" data-fr="ÉLÈVE" data-en="STUDENT" data-pt="ALUNO">ALUNO</strong>
+            <strong style="font-size:8px;color:#888;" data-fr="STATUT" data-en="STATUS" data-pt="STATUS">STATUS</strong>
+          </div>
+          <div class="md-tr">
+            <div class="md-av" style="background:#1249A0;">AD</div>
+            <span style="flex:1;font-weight:600;">Aminata Diallo</span>
+            <span class="md-badge" style="background:#D1FAE5;color:#065F46;" data-fr="À jour" data-en="Up to date" data-pt="Em dia">Em dia</span>
+          </div>
+          <div class="md-tr">
+            <div class="md-av" style="background:#F59E0B;">IK</div>
+            <span style="flex:1;font-weight:600;">Ibrahim Konaté</span>
+            <span class="md-badge" style="background:#FEE2E2;color:#991B1B;" data-fr="Impayé" data-en="Overdue" data-pt="Inadimplente">Inadimplente</span>
+          </div>
+          <div class="md-tr">
+            <div class="md-av" style="background:#059669;">MM</div>
+            <span style="flex:1;font-weight:600;">Mariama Mbaye</span>
+            <span class="md-badge" style="background:#D1FAE5;color:#065F46;" data-fr="À jour" data-en="Up to date" data-pt="Em dia">Em dia</span>
+          </div>
+        </div>
+        <div class="md-prog">
+          <div class="md-prog-lbl">
+            <span data-fr="Taux de recouvrement — Mars" data-en="Recovery Rate — March" data-pt="Taxa de Recuperação — Março">Taxa de Recuperação — Março</span>
+            <span style="font-weight:700;">76%</span>
+          </div>
+          <div class="md-prog-bar"><div class="md-prog-fill" style="width:76%;"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROBLEM-SOLUTION ═══ -->
+<section id="problem-solution" class="reveal">
+  <div class="section-label" data-fr="Votre défi, notre solution" data-en="Your challenge, our solution" data-pt="Seu desafio, nossa solução">Seu desafio, nossa solução</div>
+  <h2 class="section-title"
+      data-fr="Transformez la gestion de votre école avec Edukira"
+      data-en="Transform your school management with Edukira"
+      data-pt="Transforme a gestão da sua escola com Edukira">
+    Transforme a gestão da sua escola com Edukira
+  </h2>
+  <div class="problem-solution-grid">
+    <div class="problem-card">
+      <h3 data-fr="Les problèmes que vous rencontrez" data-en="The problems you face" data-pt="Os problemas que você enfrenta">Os problemas que você enfrenta</h3>
+      <ul>
+        <li data-fr="Gestion manuelle chronophage" data-en="Time-consuming manual management" data-pt="Gestão manual demorada">Gestão manual demorada</li>
+        <li data-fr="Manque de contrôle financier" data-en="Lack of financial control" data-pt="Falta de controle financeiro">Falta de controle financeiro</li>
+        <li data-fr="Communication inefficace avec les parents" data-en="Ineffective parent communication" data-pt="Comunicação ineficaz com os pais">Comunicação ineficaz com os pais</li>
+        <li data-fr="Difficulté à suivre les performances des élèves" data-en="Difficulty tracking student performance" data-pt="Dificuldade em acompanhar o desempenho dos alunos">Dificuldade em acompanhar o desempenho dos alunos</li>
+      </ul>
+    </div>
+    <div class="solution-card">
+      <h3 data-fr="La solution Edukira" data-en="The Edukira solution" data-pt="A solução Edukira">A solução Edukira</h3>
+      <ul>
+        <li data-fr="Centralisation et automatisation" data-en="Centralization and automation" data-pt="Centralização e automação">Centralização e automação</li>
+        <li data-fr="Controle financeiro total" data-en="Total financial control" data-pt="Controle financeiro total">Controle financeiro total</li>
+        <li data-fr="Communication instantanée et multicanal" data-en="Instant, multi-channel communication" data-pt="Comunicação instantânea e multicanal">Comunicação instantânea e multicanal</li>
+        <li data-fr="Relatórios detalhados de desempenho" data-en="Detailed performance reports" data-pt="Relatórios detalhados de desempenho">Relatórios detalhados de desempenho</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FEATURES ═══ -->
+<section id="features" class="reveal">
+  <div class="section-label" data-fr="Fonctionnalités" data-en="Features" data-pt="Funcionalidades">Funcionalidades</div>
+  <h2 class="section-title"
+      data-fr="Tout ce dont votre établissement a besoin"
+      data-en="Everything your institution needs"
+      data-pt="Tudo o que sua instituição precisa">
+    Tudo o que sua instituição precisa
+  </h2>
+  <p class="section-sub"
+     data-fr="Une plateforme complète pour écoles, lycées, universités et instituts. Simple à prendre en main, puissante à l'usage."
+     data-en="A complete platform for schools, high schools, universities and institutes. Simple to start, powerful in use."
+     data-pt="Uma plataforma completa para escolas, colégios, universidades e institutos. Simples de usar, poderosa na prática.">
+    Uma plataforma completa para escolas, colégios, universidades e institutos. Simples de usar, poderosa na prática.
+  </p>
+  <div class="features-grid">
+
+    <div class="feat-card reveal">
+      <div class="feat-ico">👨‍🎓</div>
+      <div class="feat-title" data-fr="Gestion des élèves" data-en="Student management" data-pt="Gestão de Alunos">Gestão de Alunos</div>
+      <div class="feat-desc"
+           data-fr="Inscriptions en ligne, dossiers complets, communication parents via SMS et WhatsApp automatiques."
+           data-en="Online enrolments, complete records, parent communication via automatic SMS and WhatsApp."
+           data-pt="Inscrições online, registros completos, comunicação com pais via SMS e WhatsApp automáticos.">
+        Inscrições online, registros completos, comunicação com pais via SMS e WhatsApp automáticos.
+      </div>
+      <div class="feat-tags">
+        <span class="feat-tag">SMS</span>
+        <span class="feat-tag">WhatsApp</span>
+        <span class="feat-tag">PDF</span>
+      </div>
+    </div>
+
+    <div class="feat-card reveal">
+      <div class="feat-ico">📋</div>
+      <div class="feat-title" data-fr="Présences & Assiduité" data-en="Attendance tracking" data-pt="Presenças & Assiduidade">Presenças & Assiduidade</div>
+      <div class="feat-desc"
+           data-fr="Appel quotidien par classe. Alertes automatiques aux parents en cas d'absence. Taux de présence en temps réel."
+           data-en="Daily roll call by class. Automatic alerts to parents on absence. Real-time attendance rates."
+           data-pt="Chamada diária por turma. Alertas automáticos aos pais em caso de ausência. Taxa de presença em tempo real.">
+        Chamada diária por turma. Alertas automáticos aos pais em caso de ausência.
+      </div>
+      <div class="feat-tags">
+        <span class="feat-tag">Temps réel</span>
+        <span class="feat-tag">Alertes auto</span>
+      </div>
+    </div>
+
+    <div class="feat-card reveal">
+      <div class="feat-ico">📝</div>
+      <div class="feat-title" data-fr="Notes & Bulletins PDF" data-en="Grades & PDF Reports" data-pt="Notas & Boletins PDF">Notas & Boletins PDF</div>
+      <div class="feat-desc"
+           data-fr="Saisie, calcul automatique des moyennes, publication et génération de bulletins PDF envoyés par WhatsApp."
+           data-en="Entry, automatic average calculation, publication and PDF report generation sent via WhatsApp."
+           data-pt="Lançamento, cálculo automático de médias, publicação e geração de boletins PDF enviados via WhatsApp.">
+        Lançamento, cálculo automático, publicação e boletins PDF enviados por WhatsApp.
+      </div>
+      <div class="feat-tags">
+        <span class="feat-tag">PDF iText8</span>
+        <span class="feat-tag">WhatsApp</span>
+      </div>
+    </div>
+
+    <div class="feat-card reveal">
+      <div class="feat-ico">💳</div>
+      <div class="feat-title" data-fr="Paiements Mobile Money" data-en="Mobile Money Payments" data-pt="Pagamentos Mobile Money">Pagamentos Mobile Money</div>
+      <div class="feat-desc"
+           data-fr="Intégration native Wave, Orange Money, MTN MoMo. Confirmation automatique, reçus PDF et suivi des impayés."
+           data-en="Native Wave, Orange Money, MTN MoMo integration. Automatic confirmation, PDF receipts and overdue tracking."
+           data-pt="Integração nativa Wave, Orange Money, MTN MoMo. Confirmação automática, recibos PDF e acompanhamento de inadimplência.">
+        Integração nativa Wave, Orange Money, MTN MoMo. Confirmação automática e recibos PDF.
+      </div>
+      <div class="feat-tags">
+        <span class="feat-tag">Wave</span>
+        <span class="feat-tag">Orange Money</span>
+        <span class="feat-tag">MTN MoMo</span>
+      </div>
+    </div>
+
+    <div class="feat-card reveal">
+      <div class="feat-ico">🛍️</div>
+      <div class="feat-title" data-fr="Marketplace Éducatif" data-en="Educational Marketplace" data-pt="Marketplace Educacional">Marketplace Educacional</div>
+      <div class="feat-desc"
+           data-fr="Vendez et achetez des fiches, vidéos, livres numériques. Une nouvelle source de revenus pour les enseignants et les écoles."
+           data-en="Sell and buy worksheets, videos, e-books. A new revenue stream for teachers and schools."
+           data-pt="Venda e compre materiais didáticos, vídeos, e-books. Uma nova fonte de receita para professores e escolas.">
+        Venda e compre materiais didáticos, vídeos, e-books. Uma nova fonte de receita para professores e escolas.
+      </div>
+      <div class="feat-tags">
+        <span class="feat-tag">Revenus</span>
+        <span class="feat-tag">Contenu</span>
+      </div>
+    </div>
+
+    <div class="feat-card reveal">
+      <div class="feat-ico">🌍</div>
+      <div class="feat-title" data-fr="Multi-pays & Multi-langues" data-en="Multi-country & Multi-language" data-pt="Multi-país & Multi-idioma">Multi-país & Multi-idioma</div>
+      <div class="feat-desc"
+           data-fr="Adapté aux réalités de chaque pays africain, avec support FR, EN, AR et PT."
+           data-en="Adapted to the realities of each African country, with FR, EN, AR and PT support."
+           data-pt="Adaptado às realidades de cada país africano, com suporte FR, EN, AR e PT.">
+        Adaptado às realidades de cada país africano, com suporte FR, EN, AR e PT.
+      </div>
+      <div class="feat-tags">
+        <span class="feat-tag">Localisation</span>
+        <span class="feat-tag">Afrique</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ SOCIAL PROOF ═══ -->
+<section id="social-proof" class="reveal">
+  <div class="section-label" data-fr="Ce qu'ils disent de nous" data-en="What they say about us" data-pt="O que dizem sobre nós">O que dizem sobre nós</div>
+  <h2 class="section-title"
+      data-fr="Des écoles qui transforment leur gestion"
+      data-en="Schools transforming their management"
+      data-pt="Escolas que transformam sua gestão">
+    Escolas que transformam sua gestão
+  </h2>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal">
+      <p data-fr="« Edukira a révolutionné la façon dont nous gérons notre école. Les paiements Mobile Money sont un game-changer ! »"
+         data-en="« Edukira has revolutionized the way we manage our school. Mobile Money payments are a game-changer! »"
+         data-pt="« Edukira revolucionou a forma como gerenciamos nossa escola. Os pagamentos Mobile Money são um divisor de águas! »">
+        « Edukira revolucionou a forma como gerenciamos nossa escola. Os pagamentos Mobile Money são um divisor de águas! »
+      </p>
+      <div class="author">
+        <div class="author-name">Mme. Diop</div>
+        <div class="author-title" data-fr="Directrice, École Les Petits Génies, Sénégal" data-en="Director, Les Petits Génies School, Senegal" data-pt="Diretora, Escola Les Petits Génies, Senegal">Diretora, Escola Les Petits Génies, Senegal</div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <p data-fr="« Le marketplace est incroyable. Mes professeurs génèrent des revenus supplémentaires en vendant leurs cours. »"
+         data-en="« The marketplace is incredible. My teachers generate extra income by selling their courses. »"
+         data-pt="« O marketplace é incrível. Meus professores geram renda extra vendendo seus cursos. »">
+        « O marketplace é incrível. Meus professores geram renda extra vendendo seus cursos. »
+      </p>
+      <div class="author">
+        <div class="author-name">M. Koné</div>
+        <div class="author-title" data-fr="Administrateur, Collège Excellence, Côte d'Ivoire" data-en="Administrator, Excellence College, Ivory Coast" data-pt="Administrador, Colégio Excellence, Costa do Marfim">Administrador, Colégio Excellence, Costa do Marfim</div>
+      </div>
+    </div>
+  </div>
+  <div class="stats-banner reveal">
+    <div class="stat-item">
+      <div class="stat-val">+50</div>
+      <div class="stat-lbl" data-fr="Écoles partenaires" data-en="Partner Schools" data-pt="Escolas parceiras">Escolas parceiras</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-val">95%</div>
+      <div class="stat-lbl" data-fr="Satisfaction client" data-en="Client Satisfaction" data-pt="Satisfação do cliente">Satisfação do cliente</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-val">10K+</div>
+      <div class="stat-lbl" data-fr="Élèves gérés" data-en="Students Managed" data-pt="Alunos gerenciados">Alunos gerenciados</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ HOW IT WORKS ═══ -->
+<section id="how-it-works" class="reveal">
+  <div class="section-label" data-fr="Comment ça marche ?" data-en="How it works?" data-pt="Como funciona?">Como funciona?</div>
+  <h2 class="section-title"
+      data-fr="Commencez avec Edukira en 3 étapes simples"
+      data-en="Get started with Edukira in 3 simple steps"
+      data-pt="Comece com Edukira em 3 passos simples">
+    Comece com Edukira em 3 passos simples
+  </h2>
+  <div class="steps-grid">
+    <div class="step-card reveal">
+      <div class="step-icon">1</div>
+      <h3 data-fr="Créez votre compte" data-en="Create your account" data-pt="Crie sua conta">Crie sua conta</h3>
+      <p data-fr="Inscrivez votre école en quelques minutes et accédez à votre tableau de bord."
+         data-en="Register your school in minutes and access your dashboard."
+         data-pt="Cadastre sua escola em poucos minutos e acesse seu painel.">
+        Cadastre sua escola em poucos minutos e acesse seu painel.
+      </p>
+    </div>
+    <div class="step-card reveal">
+      <div class="step-icon">2</div>
+      <h3 data-fr="Configurez votre école" data-en="Configure your school" data-pt="Configure sua escola">Configure sua escola</h3>
+      <p data-fr="Importez vos élèves, classes et paramètres. Notre équipe vous accompagne."
+         data-en="Import your students, classes and settings. Our team will assist you."
+         data-pt="Importe seus alunos, turmas e configurações. Nossa equipe irá te auxiliar.">
+        Importe seus alunos, turmas e configurações. Nossa equipe irá te auxiliar.
+      </p>
+    </div>
+    <div class="step-card reveal">
+      <div class="step-icon">3</div>
+      <h3 data-fr="Commencez à gérer" data-en="Start managing" data-pt="Comece a gerenciar">Comece a gerenciar</h3>
+      <p data-fr="Profitez d'une gestion simplifiée, de paiements automatisés et d'une communication fluide."
+         data-en="Enjoy simplified management, automated payments and fluid communication."
+         data-pt="Desfrute de gestão simplificada, pagamentos automatizados e comunicação fluida.">
+        Desfrute de gestão simplificada, pagamentos automatizados e comunicação fluida.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PRICING ═══ -->
+<section id="pricing" class="reveal">
+  <div class="section-label" data-fr="Tarifs" data-en="Pricing" data-pt="Preços">Preços</div>
+  <h2 class="section-title"
+      data-fr="Des plans adaptés à chaque école"
+      data-en="Plans tailored for every school"
+      data-pt="Planos adaptados para cada escola">
+    Planos adaptados para cada escola
+  </h2>
+  <p class="section-sub"
+     data-fr="Choisissez le plan qui correspond le mieux aux besoins de votre établissement. Flexibilité et transparence."
+     data-en="Choose the plan that best suits your institution's needs. Flexibility and transparency."
+     data-pt="Escolha o plano que melhor se adapta às necessidades da sua instituição. Flexibilidade e transparência.">
+    Escolha o plano que melhor se adapta às necessidades da sua instituição. Flexibilidade e transparência.
+  </p>
+  <div class="pricing-grid">
+    <div class="price-card reveal">
+      <h3 data-fr="Basique" data-en="Basic" data-pt="Básico">Básico</h3>
+      <p class="price-desc" data-fr="Idéal pour les petites écoles" data-en="Ideal for small schools" data-pt="Ideal para pequenas escolas">Ideal para pequenas escolas</p>
+      <div class="price-val"><span class="currency">XOF</span> 9.900<span class="period" data-fr="/mois" data-en="/month" data-pt="/mês">/mês</span></div>
+      <ul>
+        <li data-fr="Jusqu'à 50 élèves" data-en="Up to 50 students" data-pt="Até 50 alunos">Até 50 alunos</li>
+        <li data-fr="Gestion des notes et présences" data-en="Grades and attendance management" data-pt="Gestão de notas e presenças">Gestão de notas e presenças</li>
+        <li data-fr="Communication SMS basique" data-en="Basic SMS communication" data-pt="Comunicação SMS básica">Comunicação SMS básica</li>
+      </ul>
+      <button class="btn-primary" data-fr="Choisir le plan Basique" data-en="Choose Basic Plan" data-pt="Escolher Plano Básico">Escolher Plano Básico</button>
+    </div>
+    <div class="price-card featured reveal">
+      <h3 data-fr="Standard" data-en="Standard" data-pt="Padrão">Padrão</h3>
+      <p class="price-desc" data-fr="Le plus populaire" data-en="Most popular" data-pt="Mais popular">Mais popular</p>
+      <div class="price-val"><span class="currency">XOF</span> 24.900<span class="period" data-fr="/mois" data-en="/month" data-pt="/mês">/mês</span></div>
+      <ul>
+        <li data-fr="Jusqu'à 200 élèves" data-en="Up to 200 students" data-pt="Até 200 alunos">Até 200 alunos</li>
+        <li data-fr="Toutes les fonctionnalités Basiques" data-en="All Basic features" data-pt="Todas as funcionalidades Básicas">Todas as funcionalidades Básicas</li>
+        <li data-fr="Paiements Mobile Money" data-en="Mobile Money Payments" data-pt="Pagamentos Mobile Money">Pagamentos Mobile Money</li>
+        <li data-fr="Marketplace Éducatif" data-en="Educational Marketplace" data-pt="Marketplace Educacional">Marketplace Educacional</li>
+        <li data-fr="Support WhatsApp" data-en="WhatsApp Support" data-pt="Suporte WhatsApp">Suporte WhatsApp</li>
+      </ul>
+      <button class="btn-primary" data-fr="Choisir le plan Standard" data-en="Choose Standard Plan" data-pt="Escolher Plano Padrão">Escolher Plano Padrão</button>
+    </div>
+    <div class="price-card reveal">
+      <h3 data-fr="Premium" data-en="Premium" data-pt="Premium">Premium</h3>
+      <p class="price-desc" data-fr="Pour les grandes institutions" data-en="For large institutions" data-pt="Para grandes instituições">Para grandes instituições</p>
+      <div class="price-val"><span class="currency">XOF</span> 49.900<span class="period" data-fr="/mois" data-en="/month" data-pt="/mês">/mês</span></div>
+      <ul>
+        <li data-fr="Élèves illimités" data-en="Unlimited students" data-pt="Alunos ilimitados">Alunos ilimitados</li>
+        <li data-fr="Toutes les fonctionnalités Standard" data-en="All Standard features" data-pt="Todas as funcionalidades Padrão">Todas as funcionalidades Padrão</li>
+        <li data-fr="Intégrations API personnalisées" data-en="Custom API integrations" data-pt="Integrações API personalizadas">Integrações API personalizadas</li>
+        <li data-fr="Support dédié 24/7" data-en="Dedicated 24/7 Support" data-pt="Suporte dedicado 24/7">Suporte dedicado 24/7</li>
+      </ul>
+      <button class="btn-primary" data-fr="Choisir le plan Premium" data-en="Choose Premium Plan" data-pt="Escolher Plano Premium">Escolher Plano Premium</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT / DEMO ═══ -->
+<section id="contact" class="reveal">
+  <div class="section-label" data-fr="Contactez-nous" data-en="Contact Us" data-pt="Fale Conosco">Fale Conosco</div>
+  <h2 class="section-title"
+      data-fr="Prêt à transformer votre école ?"
+      data-en="Ready to transform your school?"
+      data-pt="Pronto para transformar sua escola?">
+    Pronto para transformar sua escola?
+  </h2>
+  <p class="section-sub"
+     data-fr="Remplissez le formulaire ci-dessous pour demander une démo gratuite ou nous contacter."
+     data-en="Fill out the form below to request a free demo or contact us."
+     data-pt="Preencha o formulário abaixo para solicitar uma demonstração gratuita ou entrar em contato.">
+    Preencha o formulário abaixo para solicitar uma demonstração gratuita ou entrar em contato.
+  </p>
+  <div class="contact-form-container">
+    <form id="demo-form" class="reveal">
+      <input type="text" id="name" name="name" required
+             data-placeholder-fr="Votre nom complet" data-placeholder-en="Your full name" data-placeholder-pt="Seu nome completo" placeholder="Seu nome completo">
+      <input type="email" id="email" name="email" required
+             data-placeholder-fr="Votre email professionnel" data-placeholder-en="Your professional email" data-placeholder-pt="Seu e-mail profissional" placeholder="Seu e-mail profissional">
+      <input type="text" id="school" name="school" required
+             data-placeholder-fr="Nom de votre école" data-placeholder-en="Your school's name" data-placeholder-pt="Nome da sua escola" placeholder="Nome da sua escola">
+      <input type="tel" id="phone" name="phone"
+             data-placeholder-fr="Votre numéro de téléphone (WhatsApp)" data-placeholder-en="Your phone number (WhatsApp)" data-placeholder-pt="Seu número de telefone (WhatsApp)" placeholder="Seu número de telefone (WhatsApp)">
+      <textarea id="message" name="message" rows="4"
+                data-placeholder-fr="Comment pouvons-nous vous aider ?" data-placeholder-en="How can we help you?" data-placeholder-pt="Como podemos te ajudar?" placeholder="Como podemos te ajudar?"></textarea>
+      <button type="submit" class="btn-primary submit-btn"
+              data-fr="Envoyer la demande" data-en="Send Request" data-pt="Enviar solicitação">
+        Enviar solicitação
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <div class="nav-logo">
+        <div class="nav-logo-icon">🎓</div>
+        <div class="nav-logo-name">Edukira<span class="nav-logo-dot">.</span></div>
+      </div>
+      <p data-fr="Gestion scolaire simplifiée pour l'Afrique." data-en="Simplified school management for Africa." data-pt="Gestão escolar simplificada para a África.">Gestão escolar simplificada para a África.</p>
+    </div>
+    <div class="footer-links">
+      <h3><span data-fr="Navigation" data-en="Navigation" data-pt="Navegação">Navegação</span></h3>
+      <ul>
+        <li><a href="#features" data-fr="Fonctionnalités" data-en="Features" data-pt="Funcionalidades">Funcionalidades</a></li>
+        <li><a href="#social-proof" data-fr="Témoignages" data-en="Testimonials" data-pt="Depoimentos">Depoimentos</a></li>
+        <li><a href="#pricing" data-fr="Tarifs" data-en="Pricing" data-pt="Preços">Preços</a></li>
+        <li><a href="#contact" data-fr="Contact" data-en="Contact" data-pt="Contato">Contato</a></li>
+      </ul>
+    </div>
+    <div class="footer-contact">
+      <h3><span data-fr="Contact" data-en="Contact" data-pt="Contato">Contato</span></h3>
+      <p data-fr="Email: contact@edukira.com" data-en="Email: contact@edukira.com" data-pt="Email: contact@edukira.com">Email: contact@edukira.com</p>
+      <p data-fr="Téléphone: +221 77 123 45 67" data-en="Phone: +221 77 123 45 67" data-pt="Telefone: +221 77 123 45 67">Telefone: +221 77 123 45 67</p>
+      <div class="social-icons">
+        <a href="#" aria-label="Facebook"><img src="https://img.icons8.com/ios-filled/24/000000/facebook-new.png" alt="Facebook"></a>
+        <a href="#" aria-label="Twitter"><img src="https://img.icons8.com/ios-filled/24/000000/twitter.png" alt="Twitter"></a>
+        <a href="#" aria-label="LinkedIn"><img src="https://img.icons8.com/ios-filled/24/000000/linkedin.png" alt="LinkedIn"></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Edukira. <span data-fr="Tous droits réservés." data-en="All rights reserved." data-pt="Todos os direitos reservados.">Todos os direitos reservados.</span></p>
+  </div>
+</footer>
+
+<script src="edukira.js"></script>
+</body>
+</html>
