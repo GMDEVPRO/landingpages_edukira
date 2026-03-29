@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Edukira — Registo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,600;1,600&display=swap"/>
+<style>
+:root{
+  --green:#1D9E75;--green-dk:#0F6E56;--green-lt:#E1F5EE;
+  --navy:#0B1E42;--blue:#1249A0;--blue-lt:#EBF2FF;
+  --uni-dark:#0F1F17;--uni-green:#1B4332;--uni-green-lt:#E8F5EE;
+  --bordeaux:#9B2335;--gold:#F59E0B;
+  --text:#111827;--muted:#6B7280;--border:#E5E7EB;--bg:#F0F2F5;--white:#FFFFFF;
+  --radius:10px;
+}
+[data-theme="escola"]{--primary:#1249A0;--primary-dk:#0B1E42;--primary-lt:#EBF2FF;--sidebar:#0B1E42;--page-bg:#F0F4FB;--font-title:'DM Sans',sans-serif;--title-style:normal;}
+[data-theme="uni"]{--primary:#1B4332;--primary-dk:#0F1F17;--primary-lt:#E8F5EE;--sidebar:#0F1F17;--page-bg:#F0F5F2;--font-title:'Cormorant Garamond',Georgia,serif;--title-style:italic;}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--page-bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased;transition:background .3s;}
+
+/* ── TOPBAR ── */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:.8rem 2rem;background:var(--sidebar);position:sticky;top:0;z-index:100;}
+.logo{font-family:var(--font-title);font-style:var(--title-style);font-size:1.35rem;font-weight:700;color:#fff;text-decoration:none;}
+.logo span{color:var(--green);}
+.topbar-right{display:flex;align-items:center;gap:.6rem;}
+.lang-bar{display:flex;gap:.2rem;}
+.lang-btn{padding:.28rem .65rem;border:1px solid rgba(255,255,255,0.15);border-radius:5px;background:transparent;font-size:.72rem;font-weight:700;cursor:pointer;color:rgba(255,255,255,0.5);font-family:'DM Sans',sans-serif;transition:all .15s;}
+.lang-btn.active{background:var(--green);border-color:var(--green);color:#fff;}
+.theme-pill{padding:.28rem .8rem;border:1px solid rgba(255,255,255,0.15);border-radius:20px;background:transparent;font-size:.72rem;font-weight:700;cursor:pointer;color:rgba(255,255,255,0.55);font-family:'DM Sans',sans-serif;transition:all .15s;}
+.theme-pill:hover{background:rgba(255,255,255,0.08);color:#fff;}
+.back-link{font-size:.78rem;color:rgba(255,255,255,0.45);text-decoration:none;display:flex;align-items:center;gap:.25rem;transition:color .15s;}
+.back-link:hover{color:#fff;}
+
+/* ── PICKER ── */
+.picker-wrap{min-height:calc(100vh - 52px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3rem 1.5rem;background:linear-gradient(160deg,#060C18 0%,#0B1826 55%,#0F1F12 100%);}
+.picker-eyebrow{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,0.28);margin-bottom:.9rem;}
+.picker-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,4vw,2.7rem);font-weight:600;color:#fff;text-align:center;margin-bottom:.45rem;}
+.picker-sub{font-size:.85rem;color:rgba(255,255,255,0.32);text-align:center;margin-bottom:2.5rem;}
+.picker-cards{display:flex;gap:1.2rem;flex-wrap:wrap;justify-content:center;}
+.p-card{width:210px;border-radius:14px;overflow:hidden;cursor:pointer;border:1.5px solid rgba(255,255,255,0.07);transition:transform .2s,border-color .2s,box-shadow .2s;background:#0E1826;}
+.p-card:hover{transform:translateY(-5px);border-color:var(--green);box-shadow:0 12px 36px rgba(0,0,0,0.45),0 0 0 1px var(--green);}
+.p-preview{height:110px;display:flex;align-items:center;justify-content:center;font-size:2.4rem;}
+.p-escola-bg{background:linear-gradient(160deg,#0B1E42,#1249A0);}
+.p-uni-bg{background:linear-gradient(160deg,#0F1F17,#1B4332);}
+.p-footer{padding:.9rem 1rem 1.1rem;}
+.p-name{font-size:.83rem;font-weight:700;color:#fff;margin-bottom:.15rem;}
+.p-desc{font-size:.72rem;color:rgba(255,255,255,0.32);margin-bottom:.55rem;}
+.p-badge{display:inline-block;padding:.18rem .65rem;border-radius:20px;font-size:.68rem;font-weight:700;}
+.pb-escola{background:rgba(18,73,160,0.3);color:#93C5FD;}
+.pb-uni{background:rgba(27,67,50,0.4);color:#86EFAC;}
+.p-divider{display:flex;align-items:center;gap:.75rem;color:rgba(255,255,255,0.18);font-size:.78rem;margin:0 1rem;}
+.p-divider::before,.p-divider::after{content:'';flex:1;height:1px;background:rgba(255,255,255,0.07);}
+
+/* ── FORM WRAPPER ── */
+.form-wrap{display:none;padding:2rem 1rem 5rem;}
+.form-wrap.on{display:block;}
+.form-inner{max-width:760px;margin:0 auto;}
+
+/* ── FORM CARD ── */
+.reg-card{background:var(--white);border-radius:14px;overflow:hidden;box-shadow:0 2px 20px rgba(0,0,0,0.07);border:1px solid var(--border);}
+
+/* Card header */
+.reg-card-header{background:var(--green);padding:1rem 1.4rem;display:flex;align-items:center;justify-content:space-between;}
+.rch-left{display:flex;align-items:center;gap:.6rem;}
+.rch-icon{width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,0.18);display:flex;align-items:center;justify-content:center;font-size:1rem;}
+.rch-title{font-size:.9rem;font-weight:700;color:#fff;}
+.rch-sub{font-size:.72rem;color:rgba(255,255,255,0.7);}
+.rch-step{font-size:.75rem;font-weight:700;color:rgba(255,255,255,0.8);}
+
+/* Stepper */
+.stepper{display:flex;align-items:center;padding:.75rem 1.4rem;background:#fff;border-bottom:1px solid var(--border);}
+.step-item{display:flex;align-items:center;gap:.45rem;flex:1;}
+.step-num{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;flex-shrink:0;transition:all .25s;}
+.step-num.done{background:var(--green);color:#fff;}
+.step-num.active{background:var(--green);color:#fff;box-shadow:0 0 0 3px rgba(29,158,117,0.2);}
+.step-num.pending{background:#F3F4F6;color:#9CA3AF;}
+.step-label{font-size:.75rem;font-weight:600;transition:color .25s;}
+.step-label.active{color:var(--green);}
+.step-label.done{color:var(--green-dk);}
+.step-label.pending{color:#9CA3AF;}
+.step-line{flex:1;height:2px;border-radius:1px;transition:background .25s;margin:0 .3rem;}
+.step-line.done{background:var(--green);}
+.step-line.pending{background:#E5E7EB;}
+
+/* Step progress bar */
+.step-progress{height:3px;background:var(--green-lt);}
+.step-progress-fill{height:100%;background:var(--green);transition:width .35s ease;}
+
+/* ── STEP PANELS ── */
+.step-panel{display:none;padding:1.5rem 1.4rem 1.8rem;}
+.step-panel.on{display:block;}
+
+.panel-section-title{font-size:.78rem;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.08em;margin-bottom:1.1rem;}
+
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;}
+.field-grid .full{grid-column:1/-1;}
+
+.field{display:flex;flex-direction:column;gap:.28rem;}
+.field label{font-size:.7rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;}
+.req{color:#E24B4A;margin-left:1px;}
+.field input,.field select,.field textarea{width:100%;padding:.6rem .8rem;border:1.5px solid var(--border);border-radius:7px;font-size:.85rem;font-family:'DM Sans',sans-serif;color:var(--text);background:#FAFAFA;outline:none;transition:border-color .15s,background .15s;}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green);background:#fff;}
+.field input::placeholder,.field textarea::placeholder{color:#D1D5DB;}
+.field-hint{font-size:.7rem;color:var(--muted);margin-top:.22rem;}
+
+/* ID doc row */
+.id-row{display:grid;grid-template-columns:180px 1fr;gap:.9rem;}
+
+/* ── PLAN CARDS ── */
+.plan-section-title{font-size:.7rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.9rem;}
+.plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.85rem;}
+.plan-card{border:1.5px solid var(--border);border-radius:10px;padding:1rem;cursor:pointer;transition:all .15s;position:relative;background:#fff;}
+.plan-card:hover{border-color:var(--green);}
+.plan-card.selected{border-color:var(--green);background:var(--green-lt);}
+.plan-card.featured{border-color:var(--green);background:var(--green-lt);}
+.popular-tag{position:absolute;top:-1px;left:50%;transform:translateX(-50%);background:var(--green);color:#fff;font-size:.65rem;font-weight:700;padding:.2rem .7rem;border-radius:0 0 8px 8px;white-space:nowrap;}
+.plan-name{font-size:.85rem;font-weight:700;color:var(--text);margin-bottom:.3rem;}
+.plan-price{font-size:1.4rem;font-weight:700;color:var(--primary);line-height:1;}
+.plan-price small{font-size:.75rem;font-weight:400;color:var(--muted);}
+.plan-feats{margin-top:.7rem;display:flex;flex-direction:column;gap:.3rem;}
+.plan-feat{font-size:.75rem;color:var(--text);display:flex;align-items:center;gap:.4rem;}
+.plan-dot{width:5px;height:5px;border-radius:50%;background:var(--green);flex-shrink:0;}
+
+/* ── CONFIRM SUMMARY ── */
+.confirm-section{margin-bottom:1.2rem;}
+.confirm-section-title{font-size:.7rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.6rem;padding-bottom:.4rem;border-bottom:1px solid var(--border);}
+.confirm-row{display:flex;justify-content:space-between;padding:.3rem 0;font-size:.82rem;}
+.confirm-row .label{color:var(--muted);}
+.confirm-row .value{font-weight:600;color:var(--text);text-align:right;max-width:60%;}
+.plan-selected-badge{display:inline-flex;align-items:center;gap:.4rem;padding:.35rem .9rem;border-radius:20px;background:var(--green-lt);color:var(--green-dk);font-size:.78rem;font-weight:700;border:1px solid rgba(29,158,117,0.3);}
+
+/* ── NAV BUTTONS ── */
+.step-nav{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.4rem 1.4rem;border-top:1px solid var(--border);background:#FAFAFA;}
+.btn-back{padding:.6rem 1.2rem;border:1.5px solid var(--border);border-radius:8px;background:#fff;font-size:.83rem;font-weight:600;cursor:pointer;color:var(--muted);font-family:'DM Sans',sans-serif;transition:all .15s;}
+.btn-back:hover{border-color:var(--green);color:var(--green);}
+.btn-next{padding:.6rem 1.6rem;border:none;border-radius:8px;background:var(--green);color:#fff;font-size:.83rem;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s;display:flex;align-items:center;gap:.4rem;}
+.btn-next:hover{background:var(--green-dk);transform:translateY(-1px);}
+.btn-next:disabled{opacity:.6;cursor:not-allowed;transform:none;}
+.btn-submit{padding:.6rem 1.8rem;border:none;border-radius:8px;background:var(--green);color:#fff;font-size:.85rem;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s;display:flex;align-items:center;gap:.45rem;}
+.btn-submit:hover:not(:disabled){background:var(--green-dk);transform:translateY(-1px);}
+.btn-submit:disabled{opacity:.6;cursor:not-allowed;transform:none;}
+.step-counter{font-size:.75rem;color:var(--muted);}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);padding:.85rem 1.4rem;border-radius:9px;font-size:.85rem;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,0.2);z-index:300;max-width:420px;width:calc(100% - 2rem);text-align:center;display:none;}
+.toast.success{background:var(--green);color:#fff;}
+.toast.error{background:#DC2626;color:#fff;}
+.toast.show{display:block;animation:tUp .25s ease;}
+@keyframes tUp{from{opacity:0;transform:translateX(-50%) translateY(10px);}to{opacity:1;transform:translateX(-50%) translateY(0);}}
+
+/* ── SUCCESS SCREEN ── */
+.success-screen{display:none;text-align:center;padding:3rem 2rem;}
+.success-screen.on{display:block;}
+.success-icon{font-size:3.5rem;margin-bottom:1rem;}
+.success-title{font-size:1.5rem;font-weight:700;color:var(--text);margin-bottom:.5rem;}
+.success-sub{font-size:.9rem;color:var(--muted);margin-bottom:2rem;max-width:400px;margin-left:auto;margin-right:auto;}
+.success-btn{display:inline-flex;align-items:center;gap:.4rem;padding:.7rem 1.6rem;background:var(--green);color:#fff;border:none;border-radius:8px;font-size:.85rem;font-weight:700;cursor:pointer;text-decoration:none;font-family:'DM Sans',sans-serif;}
+.success-btn:hover{background:var(--green-dk);}
+
+@media(max-width:580px){
+  .field-grid,.id-row{grid-template-columns:1fr;}
+  .plan-grid{grid-template-columns:1fr;}
+  .stepper{padding:.6rem 1rem;}
+  .step-label{display:none;}
+  .step-panel,.step-nav{padding-left:1rem;padding-right:1rem;}
+  .topbar{padding:.75rem 1rem;}
+  .theme-pill{display:none;}
+}
+</style>
+</head>
+<body data-theme="escola">
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <a href="index.html" class="logo">edu<span>kira</span></a>
+  <div class="topbar-right">
+    <button class="theme-pill" onclick="toggleTheme()" id="theme-pill-btn">🎓 Lycée ↔ Uni</button>
+    <div class="lang-bar">
+      <button class="lang-btn active" onclick="setLang('fr',this)">FR</button>
+      <button class="lang-btn" onclick="setLang('en',this)">EN</button>
+      <button class="lang-btn" onclick="setLang('pt',this)">PT</button>
+    </div>
+    <a href="index.html" class="back-link">← <span id="lbl-back">Accueil</span></a>
+  </div>
+</header>
+
+<!-- ════════════ PICKER ════════════ -->
+<div class="picker-wrap" id="picker">
+  <p class="picker-eyebrow" id="lbl-pe">Bienvenue sur Edukira</p>
+  <h1 class="picker-title" id="lbl-pt">Choisissez votre type d'établissement</h1>
+  <p class="picker-sub" id="lbl-ps">L'interface s'adapte à votre institution</p>
+  <div class="picker-cards">
+    <div class="p-card" onclick="selectTheme('escola')">
+      <div class="p-preview p-escola-bg">🏫</div>
+      <div class="p-footer">
+        <div class="p-name" id="lbl-en">École / Lycée / Collège</div>
+        <div class="p-desc" id="lbl-ed">Enseignement primaire et secondaire</div>
+        <div class="p-badge pb-escola">DM Sans · Bleu #1249A0</div>
+      </div>
+    </div>
+    <div class="p-divider" id="lbl-or">ou</div>
+    <div class="p-card" onclick="selectTheme('uni')">
+      <div class="p-preview p-uni-bg">🎓</div>
+      <div class="p-footer">
+        <div class="p-name" id="lbl-un">Université / Institut</div>
+        <div class="p-desc" id="lbl-ud">Enseignement supérieur</div>
+        <div class="p-badge pb-uni">Cormorant · Vert #1B4332</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ FORM ════════════ -->
+<div class="form-wrap" id="form-wrap">
+  <div class="form-inner">
+    <div class="reg-card">
+
+      <!-- Card header -->
+      <div class="reg-card-header">
+        <div class="rch-left">
+          <div class="rch-icon" id="rch-icon">🏫</div>
+          <div>
+            <div class="rch-title" id="rch-title">Edukira — Registo</div>
+            <div class="rch-sub" id="rch-sub">Ano lectivo 2025/2026</div>
+          </div>
+        </div>
+        <div class="rch-step" id="rch-step-lbl">Passo 1 de 4</div>
+      </div>
+
+      <!-- Stepper -->
+      <div class="stepper" id="stepper">
+        <div class="step-item">
+          <div class="step-num active" id="sn-1">1</div>
+          <span class="step-label active" id="sl-1">Instituição</span>
+        </div>
+        <div class="step-line pending" id="sl-line-1"></div>
+        <div class="step-item">
+          <div class="step-num pending" id="sn-2">2</div>
+          <span class="step-label pending" id="sl-2">Administrador</span>
+        </div>
+        <div class="step-line pending" id="sl-line-2"></div>
+        <div class="step-item">
+          <div class="step-num pending" id="sn-3">3</div>
+          <span class="step-label pending" id="sl-3">Plano</span>
+        </div>
+        <div class="step-line pending" id="sl-line-3"></div>
+        <div class="step-item">
+          <div class="step-num pending" id="sn-4">4</div>
+          <span class="step-label pending" id="sl-4">Confirmação</span>
+        </div>
+      </div>
+
+      <!-- Progress bar -->
+      <div class="step-progress"><div class="step-progress-fill" id="progress-fill" style="width:25%"></div></div>
+
+      <!-- ── STEP 1: INSTITUTION ── -->
+      <div class="step-panel on" id="panel-1">
+        <p class="panel-section-title" id="lbl-s1-title">Dados da instituição</p>
+        <div class="field-grid">
+          <div class="field full">
+            <label id="lbl-schoolName">Nome da instituição <span class="req">*</span></label>
+            <input type="text" id="f-schoolName" placeholder="Ex: Lycée Moderne de Dakar"/>
+          </div>
+          <div class="field">
+            <label id="lbl-schoolType">Tipo <span class="req">*</span></label>
+            <select id="f-schoolType">
+              <option value="">--</option>
+              <option value="LYCEE">Lycée / High School</option>
+              <option value="COLLEGE">Collège / Middle School</option>
+              <option value="UNIVERSITY">Université / University</option>
+            </select>
+          </div>
+          <div class="field">
+            <label id="lbl-country">País <span class="req">*</span></label>
+            <select id="f-country">
+              <option value="">--</option>
+              <option value="SN">🇸🇳 Sénégal</option>
+              <option value="CI">🇨🇮 Côte d'Ivoire</option>
+              <option value="ML">🇲🇱 Mali</option>
+              <option value="BF">🇧🇫 Burkina Faso</option>
+              <option value="GN">🇬🇳 Guinée</option>
+              <option value="TG">🇹🇬 Togo</option>
+              <option value="BJ">🇧🇯 Bénin</option>
+              <option value="CM">🇨🇲 Cameroun</option>
+              <option value="MG">🇲🇬 Madagascar</option>
+              <option value="CD">🇨🇩 RD Congo</option>
+              <option value="AO">🇦🇴 Angola</option>
+              <option value="MZ">🇲🇿 Moçambique</option>
+              <option value="GW">🇬🇼 Guinée-Bissau</option>
+              <option value="CV">🇨🇻 Cap-Vert</option>
+              <option value="OTHER">Autre / Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label id="lbl-city">Cidade <span class="req">*</span></label>
+            <input type="text" id="f-city" placeholder="Ex: Dakar"/>
+          </div>
+          <div class="field">
+            <label id="lbl-phone">Telefone <span class="req">*</span></label>
+            <input type="tel" id="f-phone" placeholder="+221 77 000 00 00"/>
+          </div>
+          <div class="field">
+            <label id="lbl-schoolEmail">Email oficial <span class="req">*</span></label>
+            <input type="email" id="f-schoolEmail" placeholder="contact@instituicao.sn"/>
+          </div>
+          <div class="field">
+            <label id="lbl-students">Nº estimado de alunos</label>
+            <select id="f-students">
+              <option value="">--</option>
+              <option value="1-50">1 – 50</option>
+              <option value="51-200">51 – 200</option>
+              <option value="201-500">201 – 500</option>
+              <option value="501-1000">501 – 1 000</option>
+              <option value="1000+">1 000+</option>
+            </select>
+          </div>
+          <div class="field">
+            <label id="lbl-deflang">Idioma padrão</label>
+            <select id="f-lang">
+              <option value="fr">🇫🇷 Français</option>
+              <option value="en">🇬🇧 English</option>
+              <option value="pt">🇵🇹 Português</option>
+              <option value="ar">🇸🇦 عربي</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── STEP 2: ADMIN ── -->
+      <div class="step-panel" id="panel-2">
+        <p class="panel-section-title" id="lbl-s2-title">Dados do administrador</p>
+        <div class="field-grid">
+          <div class="field">
+            <label id="lbl-adminFirst">Primeiro nome <span class="req">*</span></label>
+            <input type="text" id="f-adminFirst" placeholder="Ex: Mamadou"/>
+          </div>
+          <div class="field">
+            <label id="lbl-adminLast">Apelido <span class="req">*</span></label>
+            <input type="text" id="f-adminLast" placeholder="Ex: Diallo"/>
+          </div>
+          <div class="field">
+            <label id="lbl-adminRole">Cargo <span class="req">*</span></label>
+            <select id="f-adminRole">
+              <option value="">--</option>
+              <option value="Director(a)">Director(a)</option>
+              <option value="Proviseur">Proviseur / Provedor</option>
+              <option value="Recteur">Recteur / Reitor</option>
+              <option value="Administrador">Administrador(a)</option>
+              <option value="Secretário(a)">Secretário(a) Geral</option>
+              <option value="Outro">Outro / Autre</option>
+            </select>
+          </div>
+          <div class="field">
+            <label id="lbl-adminPhone">Telefone <span class="req">*</span></label>
+            <input type="tel" id="f-adminPhone" placeholder="+221 77 000 00 00"/>
+          </div>
+          <div class="field full">
+            <label id="lbl-adminEmail">Email <span class="req">*</span></label>
+            <input type="email" id="f-adminEmail" placeholder="admin@instituicao.sn"/>
+          </div>
+          <div class="field full">
+            <label id="lbl-adminPwd">Palavra-passe <span class="req">*</span></label>
+            <input type="password" id="f-adminPwd" placeholder="••••••••" minlength="8"/>
+            <span class="field-hint" id="lbl-pwd-hint">Mínimo 8 caracteres</span>
+          </div>
+
+          <!-- DOCUMENTO DE IDENTIDADE -->
+          <div class="field full">
+            <label id="lbl-id-doc">Documento de identidade do responsável</label>
+            <div class="id-row">
+              <select id="f-idType">
+                <option value="">-- Tipo --</option>
+                <option value="BI">BI — Bilhete de Identidade</option>
+                <option value="NIF">NIF — Nº Fiscal</option>
+                <option value="PASSPORT">Passaporte</option>
+                <option value="CNIB">CNIB (Burkina)</option>
+                <option value="NINA">NINA (Mali)</option>
+                <option value="CIN">CIN (Madagascar)</option>
+                <option value="NIC">NIC (Cameroun)</option>
+                <option value="OTHER">Outro / Other</option>
+              </select>
+              <input type="text" id="f-idNumber" placeholder="Nº do documento"/>
+            </div>
+            <span class="field-hint" id="lbl-id-hint">Usado para verificação da conta. Não será partilhado.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── STEP 3: PLAN ── -->
+      <div class="step-panel" id="panel-3">
+        <p class="plan-section-title" id="lbl-s3-title">PLANOS DISPONÍVEIS</p>
+        <div class="plan-grid">
+          <div class="plan-card" id="plan-starter" onclick="selectPlan('STARTER',this)">
+            <div class="plan-name">Starter</div>
+            <div class="plan-price">29€ <small>/mês</small></div>
+            <div class="plan-feats">
+              <div class="plan-feat"><div class="plan-dot"></div><span id="pf-s1">Até 200 alunos</span></div>
+              <div class="plan-feat"><div class="plan-dot"></div><span id="pf-s2">SMS incluídos</span></div>
+              <div class="plan-feat"><div class="plan-dot"></div><span id="pf-s3">Portal do aluno</span></div>
+            </div>
+          </div>
+          <div class="plan-card featured selected" id="plan-pro" onclick="selectPlan('PRO',this)">
+            <div class="popular-tag" id="lbl-popular">Mais popular</div>
+            <div class="plan-name">Pro</div>
+            <div class="plan-price">69€ <small>/mês</small></div>
+            <div class="plan-feats">
+              <div class="plan-feat"><div class="plan-dot"></div><span id="pf-p1">Até 1000 alunos</span></div>
+              <div class="plan-feat"><div class="plan-dot"></div><span id="pf-p2">SMS + WhatsApp</span></div>
+              <div class="plan-feat"><div class="plan-dot"></div><span id="pf-p3">Mobile Money</span></div>
+              <div class="plan-feat"><div class="plan-dot"></div><span id="pf-p4">Marketplace</span></div>
+            </div>
+          </div>
+          <div class="plan-card" id="plan-enterprise" onclick="selectPlan('ENTERPRISE',this)">
+            <div class="plan-name">Enterprise</div>
+            <div class="plan-price">149€ <small>/mês</small></div>
+            <div class="plan-feats">
+              <div class="plan-feat"><div class="plan-dot"></div><span id="pf-e1">Ilimitado</span></div>
+              <div class="plan-feat"><div class="plan-dot"></div><span id="pf-e2">Multi-campus</span></div>
+              <div class="plan-feat"><div class="plan-dot"></div><span id="pf-e3">API dedicada</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── STEP 4: CONFIRMATION ── -->
+      <div class="step-panel" id="panel-4">
+        <div id="confirm-content"></div>
+        <div class="success-screen" id="success-screen">
+          <div class="success-icon">✅</div>
+          <div class="success-title" id="lbl-success-title">Instituição criada!</div>
+          <div class="success-sub" id="lbl-success-sub">Verifique o seu email para aceder ao painel de controlo.</div>
+          <a href="index.html" class="success-btn">← <span id="lbl-go-home">Voltar ao início</span></a>
+        </div>
+      </div>
+
+      <!-- NAV -->
+      <div class="step-nav" id="step-nav">
+        <button class="btn-back" id="btn-back" onclick="prevStep()" style="visibility:hidden" id="lbl-btn-back">← <span id="lbl-back-step">Anterior</span></button>
+        <span class="step-counter" id="step-counter-lbl">1 / 4</span>
+        <button class="btn-next" id="btn-next" onclick="nextStep()"><span id="lbl-next">Seguinte</span> →</button>
+        <button class="btn-submit" id="btn-submit" onclick="submitForm()" style="display:none">🚀 <span id="lbl-submit">Criar instituição</span></button>
+      </div>
+
+    </div><!-- /reg-card -->
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const API_BASE = window.EDUKIRA_API_URL || 'http://localhost:8080/api';
+let lang = 'fr', theme = 'escola', step = 1, selectedPlan = 'PRO';
+const TOTAL = 4;
+
+/* ── i18n ── */
+const T = {
+  fr:{back:'Accueil',toggle:'Lycée ↔ Uni',pe:'Bienvenue sur Edukira',pt:"Choisissez votre type d'établissement",ps:"L'interface s'adapte à votre institution",en:'École / Lycée / Collège',ed:'Enseignement primaire et secondaire',un:'Université / Institut',ud:'Enseignement supérieur',headerTitle:{escola:'Edukira — Inscription',uni:'Edukira — Inscription'},headerSub:'Année scolaire 2025/2026',stepOf:'Étape',of:'de',sl1:'Institution',sl2:'Administrateur',sl3:'Forfait',sl4:'Confirmation',s1:'Informations de l\'établissement',schoolName:'Nom de l\'établissement',schoolType:'Type',country:'Pays',city:'Ville',phone:'Téléphone',schoolEmail:'Email officiel',students:'Nbre d\'élèves estimé',deflang:'Langue par défaut',s2:'Données de l\'administrateur',adminFirst:'Prénom',adminLast:'Nom',adminRole:'Fonction',adminPhone:'Téléphone',adminEmail:'Email',adminPwd:'Mot de passe',pwdHint:'Minimum 8 caractères',idDoc:'Document d\'identité du responsable',idHint:'Utilisé pour la vérification du compte. Non partagé.',s3:'FORFAITS DISPONIBLES',popular:'Le plus populaire',pfs1:'Jusqu\'à 200 élèves',pfs2:'SMS inclus',pfs3:'Portail élève',pfp1:'Jusqu\'à 1000 élèves',pfp2:'SMS + WhatsApp',pfp3:'Mobile Money',pfp4:'Marketplace',pfe1:'Illimité',pfe2:'Multi-campus',pfe3:'API dédiée',prev:'Précédent',next:'Suivant',submit:'Créer l\'établissement',submitting:'Création...',s4:'Récapitulatif',institution:'Institution',administrator:'Administrateur',plan:'Forfait',successTitle:'Établissement créé !',successSub:'Vérifiez votre email pour accéder au tableau de bord.',goHome:'Retour à l\'accueil',errorRequired:'Veuillez remplir tous les champs obligatoires.',errorApi:'Une erreur est survenue. Réessayez.'},
+  en:{back:'Home',toggle:'School ↔ Uni',pe:'Welcome to Edukira',pt:'Choose your institution type',ps:'The interface adapts to your institution',en:'School / High School',ed:'Primary and secondary education',un:'University / Institute',ud:'Higher education',headerTitle:{escola:'Edukira — Register',uni:'Edukira — Register'},headerSub:'Academic year 2025/2026',stepOf:'Step',of:'of',sl1:'Institution',sl2:'Administrator',sl3:'Plan',sl4:'Confirmation',s1:'Institution details',schoolName:'Institution name',schoolType:'Type',country:'Country',city:'City',phone:'Phone',schoolEmail:'Official email',students:'Est. number of students',deflang:'Default language',s2:'Administrator data',adminFirst:'First name',adminLast:'Last name',adminRole:'Role',adminPhone:'Phone',adminEmail:'Email',adminPwd:'Password',pwdHint:'Minimum 8 characters',idDoc:'Responsible\'s identity document',idHint:'Used for account verification. Not shared.',s3:'AVAILABLE PLANS',popular:'Most popular',pfs1:'Up to 200 students',pfs2:'SMS included',pfs3:'Student portal',pfp1:'Up to 1000 students',pfp2:'SMS + WhatsApp',pfp3:'Mobile Money',pfp4:'Marketplace',pfe1:'Unlimited',pfe2:'Multi-campus',pfe3:'Dedicated API',prev:'Previous',next:'Next',submit:'Create institution',submitting:'Creating...',s4:'Summary',institution:'Institution',administrator:'Administrator',plan:'Plan',successTitle:'Institution created!',successSub:'Check your email to access the dashboard.',goHome:'Back to home',errorRequired:'Please fill in all required fields.',errorApi:'An error occurred. Please try again.'},
+  pt:{back:'Início',toggle:'Escola ↔ Uni',pe:'Bem-vindo ao Edukira',pt:'Escolha o tipo de instituição',ps:'A interface adapta-se à sua instituição',en:'Escola / Liceu / Colégio',ed:'Ensino básico e secundário',un:'Universidade / Instituto',ud:'Ensino superior e técnico',headerTitle:{escola:'Edukira — Registo',uni:'Edukira — Registo'},headerSub:'Ano lectivo 2025/2026',stepOf:'Passo',of:'de',sl1:'Instituição',sl2:'Administrador',sl3:'Plano',sl4:'Confirmação',s1:'Dados da instituição',schoolName:'Nome da instituição',schoolType:'Tipo',country:'País',city:'Cidade',phone:'Telefone',schoolEmail:'Email oficial',students:'Nº estimado de alunos',deflang:'Idioma padrão',s2:'Dados do administrador',adminFirst:'Primeiro nome',adminLast:'Apelido',adminRole:'Cargo',adminPhone:'Telefone',adminEmail:'Email',adminPwd:'Palavra-passe',pwdHint:'Mínimo 8 caracteres',idDoc:'Documento de identidade do responsável',idHint:'Usado para verificação da conta. Não será partilhado.',s3:'PLANOS DISPONÍVEIS',popular:'Mais popular',pfs1:'Até 200 alunos',pfs2:'SMS incluídos',pfs3:'Portal do aluno',pfp1:'Até 1000 alunos',pfp2:'SMS + WhatsApp',pfp3:'Mobile Money',pfp4:'Marketplace',pfe1:'Ilimitado',pfe2:'Multi-campus',pfe3:'API dedicada',prev:'Anterior',next:'Seguinte',submit:'Criar instituição',submitting:'A criar...',s4:'Confirmação',institution:'Instituição',administrator:'Administrador',plan:'Plano',successTitle:'Instituição criada!',successSub:'Verifique o seu email para aceder ao painel de controlo.',goHome:'Voltar ao início',errorRequired:'Preencha todos os campos obrigatórios.',errorApi:'Ocorreu um erro. Tente novamente.'}
+};
+
+function q(id){return document.getElementById(id);}
+function setText(id,val){const el=q(id);if(el)el.textContent=val;}
+function setHTML(id,val){const el=q(id);if(el)el.innerHTML=val;}
+function setReq(id,txt){setHTML(id,txt+' <span class="req">*</span>');}
+
+function applyLang(){
+  const i=T[lang];
+  setText('lbl-back',i.back); setText('theme-pill-btn',i.toggle||'');
+  setText('lbl-pe',i.pe); setText('lbl-pt',i.pt); setText('lbl-ps',i.ps);
+  setText('lbl-en',i.en); setText('lbl-ed',i.ed);
+  setText('lbl-un',i.un); setText('lbl-ud',i.ud); setText('lbl-or','ou');
+  setText('rch-title',i.headerTitle[theme]); setText('rch-sub',i.headerSub);
+  setText('sl-1',i.sl1); setText('sl-2',i.sl2); setText('sl-3',i.sl3); setText('sl-4',i.sl4);
+  setText('lbl-s1-title',i.s1);
+  setReq('lbl-schoolName',i.schoolName); setReq('lbl-schoolType',i.schoolType);
+  setReq('lbl-country',i.country); setReq('lbl-city',i.city);
+  setReq('lbl-phone',i.phone); setReq('lbl-schoolEmail',i.schoolEmail);
+  setText('lbl-students',i.students); setText('lbl-deflang',i.deflang);
+  setText('lbl-s2-title',i.s2);
+  setReq('lbl-adminFirst',i.adminFirst); setReq('lbl-adminLast',i.adminLast);
+  setReq('lbl-adminRole',i.adminRole); setReq('lbl-adminPhone',i.adminPhone);
+  setReq('lbl-adminEmail',i.adminEmail); setReq('lbl-adminPwd',i.adminPwd);
+  setText('lbl-pwd-hint',i.pwdHint);
+  setText('lbl-id-doc',i.idDoc); setText('lbl-id-hint',i.idHint);
+  setText('lbl-s3-title',i.s3); setText('lbl-popular',i.popular);
+  setText('pf-s1',i.pfs1); setText('pf-s2',i.pfs2); setText('pf-s3',i.pfs3);
+  setText('pf-p1',i.pfp1); setText('pf-p2',i.pfp2); setText('pf-p3',i.pfp3); setText('pf-p4',i.pfp4);
+  setText('pf-e1',i.pfe1); setText('pf-e2',i.pfe2); setText('pf-e3',i.pfe3);
+  setText('lbl-back-step',i.prev); setText('lbl-next',i.next);
+  setText('lbl-submit',i.submit);
+  setText('lbl-success-title',i.successTitle); setText('lbl-success-sub',i.successSub);
+  setText('lbl-go-home',i.goHome);
+  updateStepUI();
+}
+
+function setLang(l,btn){
+  lang=l;
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  applyLang();
+}
+
+/* ── THEME ── */
+function applyTheme(t){
+  theme=t;
+  document.body.dataset.theme=t;
+  const isUni=t==='uni';
+  q('rch-icon').textContent=isUni?'🎓':'🏫';
+  applyLang();
+}
+
+function selectTheme(t){
+  applyTheme(t);
+  q('picker').style.display='none';
+  q('form-wrap').classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function toggleTheme(){
+  const next=theme==='escola'?'uni':'escola';
+  if(q('form-wrap').classList.contains('on')){applyTheme(next);}
+  else{selectTheme(next);}
+}
+
+/* ── PLAN ── */
+function selectPlan(plan,el){
+  selectedPlan=plan;
+  document.querySelectorAll('.plan-card').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+/* ── STEPPER ── */
+function updateStepUI(){
+  const i=T[lang];
+  // step numbers & labels
+  for(let s=1;s<=4;s++){
+    const n=q(`sn-${s}`), l=q(`sl-${s}`);
+    if(s<step){n.className='step-num done';n.textContent='✓';l.className='step-label done';}
+    else if(s===step){n.className='step-num active';n.textContent=s;l.className='step-label active';}
+    else{n.className='step-num pending';n.textContent=s;l.className='step-label pending';}
+  }
+  // lines
+  for(let s=1;s<=3;s++){
+    const line=q(`sl-line-${s}`);
+    line.className='step-line '+(s<step?'done':'pending');
+  }
+  // progress bar
+  q('progress-fill').style.width=((step/TOTAL)*100)+'%';
+  // step label
+  setText('rch-step-lbl',`${i.stepOf} ${step} ${i.of} ${TOTAL}`);
+  setText('step-counter-lbl',`${step} / ${TOTAL}`);
+  // back button
+  q('btn-back').style.visibility=step>1?'visible':'hidden';
+  // next vs submit
+  if(step<TOTAL){q('btn-next').style.display='flex';q('btn-submit').style.display='none';}
+  else{q('btn-next').style.display='none';q('btn-submit').style.display='flex';}
+  // panels
+  for(let s=1;s<=4;s++){
+    const p=q(`panel-${s}`);
+    p.classList.toggle('on',s===step);
+  }
+  // build confirm on step 4
+  if(step===4) buildConfirm();
+}
+
+/* ── VALIDATION ── */
+function validate(){
+  const i=T[lang];
+  if(step===1){
+    if(!q('f-schoolName').value.trim()||!q('f-schoolType').value||!q('f-country').value||!q('f-city').value.trim()||!q('f-phone').value.trim()||!q('f-schoolEmail').value.trim()){
+      showToast(i.errorRequired,'error'); return false;
+    }
+  }
+  if(step===2){
+    if(!q('f-adminFirst').value.trim()||!q('f-adminLast').value.trim()||!q('f-adminRole').value||!q('f-adminPhone').value.trim()||!q('f-adminEmail').value.trim()||!q('f-adminPwd').value.trim()||q('f-adminPwd').value.length<8){
+      showToast(i.errorRequired,'error'); return false;
+    }
+  }
+  return true;
+}
+
+function nextStep(){
+  if(!validate()) return;
+  if(step<TOTAL){step++;updateStepUI();window.scrollTo({top:0,behavior:'smooth'});}
+}
+function prevStep(){
+  if(step>1){
+    q('success-screen').classList.remove('on');
+    q('confirm-content').style.display='';
+    q('step-nav').style.display='';
+    step--;updateStepUI();window.scrollTo({top:0,behavior:'smooth'});
+  }
+}
+
+/* ── CONFIRM SUMMARY ── */
+function buildConfirm(){
+  const i=T[lang];
+  const planNames={STARTER:'Starter — 29€/mês',PRO:'Pro — 69€/mês',ENTERPRISE:'Enterprise — 149€/mês'};
+  q('confirm-content').innerHTML=`
+    <div class="confirm-section">
+      <div class="confirm-section-title">${i.institution}</div>
+      <div class="confirm-row"><span class="label">${i.schoolName||'Nome'}</span><span class="value">${q('f-schoolName').value}</span></div>
+      <div class="confirm-row"><span class="label">${i.schoolType||'Tipo'}</span><span class="value">${q('f-schoolType').value}</span></div>
+      <div class="confirm-row"><span class="label">${i.country||'País'}</span><span class="value">${q('f-country').options[q('f-country').selectedIndex]?.text||''}</span></div>
+      <div class="confirm-row"><span class="label">${i.city||'Cidade'}</span><span class="value">${q('f-city').value}</span></div>
+      <div class="confirm-row"><span class="label">${i.phone||'Tel'}</span><span class="value">${q('f-phone').value}</span></div>
+      <div class="confirm-row"><span class="label">Email</span><span class="value">${q('f-schoolEmail').value}</span></div>
+    </div>
+    <div class="confirm-section">
+      <div class="confirm-section-title">${i.administrator}</div>
+      <div class="confirm-row"><span class="label">${i.adminFirst}</span><span class="value">${q('f-adminFirst').value} ${q('f-adminLast').value}</span></div>
+      <div class="confirm-row"><span class="label">${i.adminRole}</span><span class="value">${q('f-adminRole').value}</span></div>
+      <div class="confirm-row"><span class="label">Email</span><span class="value">${q('f-adminEmail').value}</span></div>
+      ${q('f-idType').value?`<div class="confirm-row"><span class="label">${i.idDoc}</span><span class="value">${q('f-idType').value} · ${q('f-idNumber').value}</span></div>`:''}
+    </div>
+    <div class="confirm-section">
+      <div class="confirm-section-title">${i.plan}</div>
+      <div style="padding:.4rem 0;"><span class="plan-selected-badge">✓ ${planNames[selectedPlan]||selectedPlan}</span></div>
+    </div>
+  `;
+}
+
+/* ── SUBMIT ── */
+async function submitForm(){
+  const i=T[lang];
+  const btn=q('btn-submit');
+  btn.disabled=true;
+  btn.innerHTML='⏳ '+i.submitting;
+
+  const payload={
+    schoolName:q('f-schoolName').value.trim(),
+    schoolType:q('f-schoolType').value,
+    country:q('f-country').value,
+    city:q('f-city').value.trim(),
+    phone:q('f-phone').value.trim(),
+    schoolEmail:q('f-schoolEmail').value.trim(),
+    estimatedStudents:q('f-students').value,
+    defaultLanguage:q('f-lang').value||lang,
+    adminFirstName:q('f-adminFirst').value.trim(),
+    adminLastName:q('f-adminLast').value.trim(),
+    adminRole:q('f-adminRole').value,
+    adminPhone:q('f-adminPhone').value.trim(),
+    adminEmail:q('f-adminEmail').value.trim(),
+    adminPassword:q('f-adminPwd').value,
+    adminIdType:q('f-idType').value,
+    adminIdNumber:q('f-idNumber').value.trim(),
+    plan:selectedPlan,
+  };
+
+  try{
+    const res=await fetch(`${API_BASE}/v1/register`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    const data=await res.json();
+    if(res.ok&&data.success){
+      q('confirm-content').style.display='none';
+      q('step-nav').style.display='none';
+      q('success-screen').classList.add('on');
+    } else {
+      showToast(data.message||i.errorApi,'error');
+      btn.disabled=false; btn.innerHTML='🚀 '+i.submit;
+    }
+  }catch(e){
+    showToast(i.errorApi,'error');
+    btn.disabled=false; btn.innerHTML='🚀 '+i.submit;
+  }
+}
+
+/* ── TOAST ── */
+function showToast(msg,type){
+  const el=q('toast');
+  el.textContent=msg; el.className='toast '+type+' show';
+  setTimeout(()=>{el.className='toast';},4000);
+}
+
+/* ── INIT ── */
+const bl=navigator.language.split('-')[0];
+if(['en','pt'].includes(bl)){
+  lang=bl;
+  const b=document.querySelector(`.lang-btn[onclick*="'${bl}'"]`);
+  if(b){document.querySelectorAll('.lang-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');}
+}
+
+/* Lê ?plan= da URL (vindo da landing page pricing) */
+const urlPlan = new URLSearchParams(window.location.search).get('plan');
+if(urlPlan && ['STARTER','PRO','ENTERPRISE'].includes(urlPlan.toUpperCase())){
+  selectedPlan = urlPlan.toUpperCase();
+  /* Pré-seleciona o card de plano visualmente */
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.plan-card').forEach(c => c.classList.remove('selected'));
+    const target = q('plan-' + selectedPlan.toLowerCase());
+    if(target) target.classList.add('selected');
+  });
+  /* Vai direto para o picker sem parar no form */
+}
+
+/* Lê ?theme= da URL */
+const urlTheme = new URLSearchParams(window.location.search).get('theme');
+if(urlTheme && ['escola','uni'].includes(urlTheme)) {
+  selectTheme(urlTheme);
+}
+
+applyLang();
+</script>
+</body>
+</html>

@@ -220,7 +220,7 @@ nav.scrolled { box-shadow: 0 4px 24px rgba(0,0,0,0.07); }
   min-height: 100vh;
   display: flex;
   align-items: center;
-  padding: 142px 80px 72px;
+  padding: 140px 80px 72px;
   position: relative;
   overflow: hidden;
 }
@@ -236,7 +236,7 @@ nav.scrolled { box-shadow: 0 4px 24px rgba(0,0,0,0.07); }
 }
 .hero-blob {
   position: absolute;
-  width: 640px; height: 640px;
+  width: 650px; height: 630px;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(29,158,117,0.10), transparent 70%);
   right: -120px; top: -120px;

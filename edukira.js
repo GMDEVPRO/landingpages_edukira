@@ -86,6 +86,9 @@ function initSmoothScroll() {
   });
 }
 
+/* ── CONFIG ── */
+const API_BASE_URL = window.EDUKIRA_API_URL || 'http://localhost:8080/api';
+
 /* ── DEMO FORM SUBMIT ── */
 function initForm() {
   const form = document.getElementById('demo-form');
@@ -97,41 +100,44 @@ function initForm() {
     const originalText = submitBtn.textContent;
     const originalBackground = submitBtn.style.background;
 
-    // Coleta os dados do formulário
+    // Coleta dados + inclui o idioma atual
     const formData = new FormData(form);
-    const data = Object.fromEntries(formData.entries());
+    const data = {
+      ...Object.fromEntries(formData.entries()),
+      language: lang,
+    };
 
     submitBtn.textContent = lang === 'fr' ? 'Envoi en cours...' : lang === 'en' ? 'Sending...' : 'Enviando...';
-    submitBtn.style.background = '#F59E0B'; // Gold color for sending state
+    submitBtn.style.background = '#F59E0B';
     submitBtn.disabled = true;
 
     try {
-      // Conecta com o seu Backend (Porta padrão Spring Boot: 8080)
-      const response = await fetch('http://localhost:8080/api/v1/leads', {
+      const response = await fetch(`${API_BASE_URL}/v1/leads`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
       });
 
-      if (response.ok) {
+      const result = await response.json();
+
+      if (response.ok && result.success) {
         submitBtn.textContent = lang === 'fr' ? '✅ Demande envoyée !' : lang === 'en' ? '✅ Request sent!' : '✅ Solicitação enviada!';
-        submitBtn.style.background = '#059669'; // Green for success
+        submitBtn.style.background = '#059669';
         form.reset();
       } else {
-        throw new Error('Erreur lors de l\'envoi');
+        const msg = result.message || 'Erreur';
+        throw new Error(msg);
       }
     } catch (err) {
       console.error('Erro ao enviar lead:', err);
-      submitBtn.textContent = lang === 'fr' ? '❌ Erreur' : lang === 'en' ? '❌ Error' : '❌ Erro';
-      submitBtn.style.background = '#DC2626'; // Red for error
+      submitBtn.textContent = lang === 'fr' ? '❌ Erreur. Réessayez.' : lang === 'en' ? '❌ Error. Try again.' : '❌ Erro. Tente novamente.';
+      submitBtn.style.background = '#DC2626';
     } finally {
       setTimeout(() => {
         submitBtn.textContent = originalText;
         submitBtn.style.background = originalBackground;
         submitBtn.disabled = false;
-      }, 3000); // Reverte o botão após 3 segundos
+      }, 3500);
     }
   });
 }
